@@ -16,6 +16,7 @@ import { EventPresentationsManager, EventPresentationsViewer } from "@/component
 import EventFeedbackList from "@/components/EventFeedbackList";
 import ImageCropDialog from "@/components/ImageCropDialog";
 import MarketingConsentCheckbox from "@/components/MarketingConsentCheckbox";
+import { saveRsvp } from "@/lib/rsvp";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -1212,18 +1213,7 @@ const Events = () => {
       if (!user) throw new Error("Not authenticated");
       const existing = myRsvps?.find((r) => r.event_id === eventId);
       const wasGoing = existing?.status === "going";
-      if (existing) {
-        if (status === "cancelled") {
-          const { error } = await supabase.from("event_rsvps").delete().eq("id", existing.id);
-          if (error) throw error;
-        } else {
-          const { error } = await supabase.from("event_rsvps").update(status === "going" ? { status, marketing_consent: !!marketingConsent } : { status }).eq("id", existing.id);
-          if (error) throw error;
-        }
-      } else {
-        const { error } = await supabase.from("event_rsvps").insert({ event_id: eventId, user_id: user.id, status, marketing_consent: status === "going" && !!marketingConsent });
-        if (error) throw error;
-      }
+      await saveRsvp(supabase, { eventId, userId: user.id, status, marketingConsent, existingId: existing?.id });
       // Send confirmation when newly RSVPing as going
       if (status === "going" && !wasGoing) {
         const ev = events?.find((e) => e.id === eventId);
