@@ -548,6 +548,7 @@ export type Database = {
           event_id: string
           full_name: string
           id: string
+          marketing_consent: boolean
           phone: string | null
         }
         ComputedFields: never
@@ -558,6 +559,7 @@ export type Database = {
           event_id: string
           full_name: string
           id?: string
+          marketing_consent?: boolean
           phone?: string | null
         }
         Update: {
@@ -567,6 +569,7 @@ export type Database = {
           event_id?: string
           full_name?: string
           id?: string
+          marketing_consent?: boolean
           phone?: string | null
         }
         Relationships: [
