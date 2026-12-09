@@ -22,6 +22,13 @@
       "when": 1796809097888,
       "tag": "0002_event_feedback_marketing_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796809188476,
+      "tag": "0003_event_rsvps_marketing_consent",
+      "breakpoints": true
     }
   ]
 }

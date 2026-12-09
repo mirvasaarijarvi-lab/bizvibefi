@@ -1205,8 +1205,10 @@ const Events = () => {
     refetchInterval: 30000,
   });
 
+  const [rsvpConsent, setRsvpConsent] = useState<Record<string, boolean>>({});
+
   const rsvpMutation = useMutation({
-    mutationFn: async ({ eventId, status }: { eventId: string; status: "going" | "maybe" | "cancelled" }) => {
+    mutationFn: async ({ eventId, status, marketingConsent }: { eventId: string; status: "going" | "maybe" | "cancelled"; marketingConsent?: boolean }) => {
       if (!user) throw new Error("Not authenticated");
       const existing = myRsvps?.find((r) => r.event_id === eventId);
       const wasGoing = existing?.status === "going";
@@ -1215,11 +1217,11 @@ const Events = () => {
           const { error } = await supabase.from("event_rsvps").delete().eq("id", existing.id);
           if (error) throw error;
         } else {
-          const { error } = await supabase.from("event_rsvps").update({ status }).eq("id", existing.id);
+          const { error } = await supabase.from("event_rsvps").update(status === "going" ? { status, marketing_consent: !!marketingConsent } : { status }).eq("id", existing.id);
           if (error) throw error;
         }
       } else {
-        const { error } = await supabase.from("event_rsvps").insert({ event_id: eventId, user_id: user.id, status });
+        const { error } = await supabase.from("event_rsvps").insert({ event_id: eventId, user_id: user.id, status, marketing_consent: status === "going" && !!marketingConsent });
         if (error) throw error;
       }
       // Send confirmation when newly RSVPing as going
@@ -1698,14 +1700,23 @@ const Events = () => {
               }
 
               return (
-                <Button
-                  size="sm"
-                  className="bg-gradient-storm hover:opacity-90 font-body"
-                  onClick={() => rsvpMutation.mutate({ eventId: event.id, status: "going" })}
-                  disabled={rsvpMutation.isPending || isFull}
-                >
-                  {isFull ? fullLabel : signUpLabel}
-                </Button>
+                <div className="space-y-2">
+                  {!isFull && (
+                    <MarketingConsentCheckbox
+                      id={`rsvp-marketing-consent-${event.id}`}
+                      checked={!!rsvpConsent[event.id]}
+                      onChange={(v) => setRsvpConsent((prev) => ({ ...prev, [event.id]: v }))}
+                    />
+                  )}
+                  <Button
+                    size="sm"
+                    className="bg-gradient-storm hover:opacity-90 font-body"
+                    onClick={() => rsvpMutation.mutate({ eventId: event.id, status: "going", marketingConsent: !!rsvpConsent[event.id] })}
+                    disabled={rsvpMutation.isPending || isFull}
+                  >
+                    {isFull ? fullLabel : signUpLabel}
+                  </Button>
+                </div>
               );
             })()}
 

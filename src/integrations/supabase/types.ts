@@ -515,6 +515,7 @@ export type Database = {
           created_at: string
           event_id: string
           id: string
+          marketing_consent: boolean
           status: Database["public"]["Enums"]["rsvp_status"]
           user_id: string
         }
@@ -523,6 +524,7 @@ export type Database = {
           created_at?: string
           event_id: string
           id?: string
+          marketing_consent?: boolean
           status?: Database["public"]["Enums"]["rsvp_status"]
           user_id: string
         }
@@ -530,6 +532,7 @@ export type Database = {
           created_at?: string
           event_id?: string
           id?: string
+          marketing_consent?: boolean
           status?: Database["public"]["Enums"]["rsvp_status"]
           user_id?: string
         }
