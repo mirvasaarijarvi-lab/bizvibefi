@@ -61,9 +61,7 @@ const EventFields = z.object({
   if (v.is_online && !v.online_url) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["online_url"], message: "online_url is required for online events" });
   }
-  if (!v.is_online && !v.location) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["location"], message: "location is required for in-person events" });
-  }
+  // In-person events may leave the location empty; the page shows "TBA".
 });
 
 // online_url is column-level revoked for anon/authenticated, so never `select("*")`.
