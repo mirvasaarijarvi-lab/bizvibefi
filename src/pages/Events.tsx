@@ -15,6 +15,7 @@ import mascotEvents from "@/assets/mascot-events.png";
 import { EventPresentationsManager, EventPresentationsViewer } from "@/components/EventPresentations";
 import EventFeedbackList from "@/components/EventFeedbackList";
 import ImageCropDialog from "@/components/ImageCropDialog";
+import MarketingConsentCheckbox from "@/components/MarketingConsentCheckbox";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -1103,30 +1104,7 @@ const GuestSignupDialog = ({
               className="font-body"
             />
           </div>
-          <div className="flex items-start gap-2">
-            <input
-              id="guest-marketing-consent"
-              type="checkbox"
-              checked={marketingConsent}
-              onChange={(e) => setMarketingConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 accent-primary"
-            />
-            <label htmlFor="guest-marketing-consent" className="font-body text-sm text-muted-foreground">
-              {lang === "fi"
-                ? "Hyväksyn, että <Good Vibes Café/> ja sen järjestäjäkumppanit keräävät yhteystietoni tulevaa markkinointia varten."
-                : lang === "sv"
-                  ? "Jag godkänner att <Good Vibes Café/> och dess arrangörspartner samlar in mina kontaktuppgifter för framtida marknadsföring."
-                  : "I am OK with collecting my contact information for future marketing by <Good Vibes Café/> and its organizing partners."}{" "}
-              <a
-                href="https://goodvibescafe.org/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline"
-              >
-                {lang === "fi" ? "Tietosuojaseloste" : lang === "sv" ? "Integritetspolicy" : "Privacy policy"}
-              </a>
-            </label>
-          </div>
+          <MarketingConsentCheckbox id="guest-marketing-consent" checked={marketingConsent} onChange={setMarketingConsent} />
           <div className="flex gap-2 pt-2">
             <Button
               type="submit"

@@ -1,0 +1,1 @@
+ALTER TABLE public.event_feedback ADD COLUMN IF NOT EXISTS marketing_consent boolean NOT NULL DEFAULT false;

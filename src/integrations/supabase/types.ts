@@ -427,6 +427,7 @@ export type Database = {
           email: string
           event_id: string
           id: string
+          marketing_consent: boolean
           name: string | null
           overall_rating: number
           program_ratings: NonNullable<Json>
@@ -439,6 +440,7 @@ export type Database = {
           email: string
           event_id: string
           id?: string
+          marketing_consent?: boolean
           name?: string | null
           overall_rating: number
           program_ratings?: NonNullable<Json>
@@ -450,6 +452,7 @@ export type Database = {
           email?: string
           event_id?: string
           id?: string
+          marketing_consent?: boolean
           name?: string | null
           overall_rating?: number
           program_ratings?: NonNullable<Json>

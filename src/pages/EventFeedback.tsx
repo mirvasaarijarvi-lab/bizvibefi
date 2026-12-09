@@ -11,6 +11,7 @@ import PageMeta from "@/components/PageMeta";
 import robotPeek from "@/assets/robot-peek.png.asset.json";
 import robotHeart from "@/assets/robot-heart.png.asset.json";
 import robotWave from "@/assets/robot-wave.png.asset.json";
+import MarketingConsentCheckbox from "@/components/MarketingConsentCheckbox";
 
 interface EventRow {
   id: string;
@@ -132,6 +133,7 @@ export default function EventFeedback() {
   const [comments, setComments] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState(emailParam);
+  const [marketingConsent, setMarketingConsent] = useState(false);
 
 
   const [attendAgain, setAttendAgain] = useState<YesNoMaybe>("");
@@ -222,6 +224,7 @@ export default function EventFeedback() {
         .filter(([, v]) => v >= 1 && v <= 5)
         .map(([label, rating]) => ({ label, rating })),
       comments: comments || undefined,
+      marketingConsent,
       responses: {
         attend_again: attendAgain || null,
         want_to_present: wantPresent || null,
@@ -437,6 +440,8 @@ export default function EventFeedback() {
                   placeholder="What worked well? What could we improve?"
                 />
               </section>
+
+              <MarketingConsentCheckbox id="feedback-marketing-consent" checked={marketingConsent} onChange={setMarketingConsent} />
 
               <div className="flex items-end gap-4">
                 <Button

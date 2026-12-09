@@ -16,6 +16,7 @@ interface Body {
   programRatings?: { label: string; rating: number }[]
   comments?: string
   responses?: Record<string, unknown>
+  marketingConsent?: boolean
 }
 
 Deno.serve(async (req) => {
@@ -46,6 +47,7 @@ Deno.serve(async (req) => {
     programRatings = [],
     comments,
     responses,
+    marketingConsent,
   } = body || ({} as Body)
 
   const emailOk =
@@ -115,6 +117,7 @@ Deno.serve(async (req) => {
       program_ratings: cleanedProgram,
       comments: cleanedComments,
       responses: cleanedResponses,
+      marketing_consent: marketingConsent === true,
     },
     { onConflict: 'event_id,email' },
   )

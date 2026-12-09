@@ -15,6 +15,13 @@
       "when": 1796808863310,
       "tag": "0001_restrict_certificate_listing",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796809097888,
+      "tag": "0002_event_feedback_marketing_consent",
+      "breakpoints": true
     }
   ]
 }
