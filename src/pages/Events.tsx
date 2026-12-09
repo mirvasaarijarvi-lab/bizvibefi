@@ -983,6 +983,7 @@ const GuestSignupDialog = ({
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [marketingConsent, setMarketingConsent] = useState(false);
 
   const labels = {
     title: lang === "fi" ? "Ilmoittaudu tapahtumaan" : lang === "sv" ? "Anmäl dig till evenemanget" : "Sign up for the event",
@@ -1019,6 +1020,7 @@ const GuestSignupDialog = ({
         company: trimmedCompany,
         email: trimmedEmail,
         phone: trimmedPhone || null,
+        marketing_consent: marketingConsent,
       } as never);
       if (error) throw error;
       // Send confirmation email (non-blocking failure). Goes through a
@@ -1039,6 +1041,7 @@ const GuestSignupDialog = ({
       setCompany("");
       setEmail("");
       setPhone("");
+      setMarketingConsent(false);
       onOpenChange(false);
     },
     onError: (err: Error) => {
@@ -1099,6 +1102,30 @@ const GuestSignupDialog = ({
               maxLength={40}
               className="font-body"
             />
+          </div>
+          <div className="flex items-start gap-2">
+            <input
+              id="guest-marketing-consent"
+              type="checkbox"
+              checked={marketingConsent}
+              onChange={(e) => setMarketingConsent(e.target.checked)}
+              className="mt-1 h-4 w-4 accent-primary"
+            />
+            <label htmlFor="guest-marketing-consent" className="font-body text-sm text-muted-foreground">
+              {lang === "fi"
+                ? "Hyväksyn, että <Good Vibes Café/> ja sen järjestäjäkumppanit keräävät yhteystietoni tulevaa markkinointia varten."
+                : lang === "sv"
+                  ? "Jag godkänner att <Good Vibes Café/> och dess arrangörspartner samlar in mina kontaktuppgifter för framtida marknadsföring."
+                  : "I am OK with collecting my contact information for future marketing by <Good Vibes Café/> and its organizing partners."}{" "}
+              <a
+                href="https://goodvibescafe.org/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline"
+              >
+                {lang === "fi" ? "Tietosuojaseloste" : lang === "sv" ? "Integritetspolicy" : "Privacy policy"}
+              </a>
+            </label>
           </div>
           <div className="flex gap-2 pt-2">
             <Button
